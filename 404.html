@@ -5,65 +5,56 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <meta name="color-scheme" content="dark light">
-  <title>Page not found</title>
+  <meta name="theme-color" content="#0f0e0d">
+  <title>HP Victus 16 Hall Effect Sensor Fix</title>
   <script>
     (function () {
       // Correct, case-sensitive project path. The repository name must not change.
       var REPO = "/HP-Victus-Hall-Effect-Sensor-Fix";
-      // Short paths that should also lead to the guide.
-      var ALIASES = ["/hall-sensor-fix"];
+      var PREFIXES = [REPO.toLowerCase(), "/hall-sensor-fix"];
+      var LANGS = ["en", "tr", "de", "fr", "es", "id", "it", "pl", "ru", "ko"];
 
       var loc = window.location;
-      var path = loc.pathname;
-      var lower = path.toLowerCase();
-      var prefixes = [REPO.toLowerCase()].concat(ALIASES);
+      var lower = loc.pathname.toLowerCase();
       var rest = null;
 
-      for (var i = 0; i < prefixes.length; i++) {
-        var p = prefixes[i];
-        if (lower === p || lower.indexOf(p + "/") === 0) {
-          rest = path.slice(p.length);
-          break;
-        }
+      // Wrong-case or short link to the guide: keep the rest of the path.
+      // The project's own 404 page finishes the job if that page does not exist.
+      for (var i = 0; i < PREFIXES.length; i++) {
+        var p = PREFIXES[i];
+        if (lower === p || lower.indexOf(p + "/") === 0) { rest = lower.slice(p.length) || "/"; break; }
       }
-      if (rest === null) return; // unrelated path: plain 404, no redirect
 
-      var target = loc.origin + REPO + (rest ? rest.toLowerCase() : "/") + loc.search + loc.hash;
-      // Loop guard: only move if the address actually changes.
-      if (target !== loc.href) {
-        document.documentElement.setAttribute("data-redirecting", "");
-        loc.replace(target);
+      // Any other address on this domain: closest guide, otherwise the guide's home page.
+      if (rest === null) {
+        var first = lower.split("/")[1] || "";
+        var lang = first.replace(/[-_](guide|rehber)$/, "");
+        if (LANGS.indexOf(lang) !== -1) rest = "/" + lang + "-guide/";
+        else if (/rehber/.test(lower)) rest = "/tr-guide/";
+        else if (/guide/.test(lower)) rest = "/en-guide/";
+        else rest = "/";
       }
+
+      var url = loc.origin + REPO + rest + loc.search + loc.hash;
+      if (url !== loc.href) loc.replace(url);
     })();
   </script>
   <style>
-    :root { --bg: #0f0e0d; --fg: #e8e6e3; --mute: #9a968f; --line: #2a2826; }
-    @media (prefers-color-scheme: light) {
-      :root { --bg: #fafaf9; --fg: #1c1b1a; --mute: #6b6862; --line: #e2e0dc; }
+    html, body { margin: 0; min-height: 100%; background: #0f0e0d; color: #ecebe6; }
+    @media (prefers-color-scheme: light) { html, body { background: #f6f5f2; color: #191816; } }
+    body { font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    .fallback { max-width: 34rem; margin: 20vh auto 0; padding: 0 1.5rem; }
+    .fallback a {
+      display: block; padding: .9rem 1.1rem; border-radius: 10px;
+      background: #4cc38a; color: #0f0e0d; text-decoration: none; font-weight: 600;
     }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0; min-height: 100vh; display: grid; place-items: center;
-      background: var(--bg); color: var(--fg);
-      font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    }
-    main { max-width: 34rem; padding: 2rem 1.5rem; }
-    h1 { font-size: 1.25rem; font-weight: 600; margin: 0 0 .5rem; }
-    p { margin: .5rem 0; color: var(--mute); }
-    a { color: var(--fg); text-underline-offset: 3px; }
-    hr { border: 0; border-top: 1px solid var(--line); margin: 1.25rem 0; }
-    [data-redirecting] main { visibility: hidden; }
   </style>
 </head>
 <body>
-  <main>
-    <h1>404 &middot; Page not found</h1>
-    <p>The address you opened does not exist on this site.</p>
-    <p>Bu adreste bir sayfa bulunmuyor.</p>
-    <hr>
-    <p>Looking for the HP Victus 16 Hall effect sensor guide? / HP Victus 16 Hall sensör rehberini mi arıyorsunuz?</p>
-    <p><a href="/HP-Victus-Hall-Effect-Sensor-Fix/">bugragungoz.github.io/HP-Victus-Hall-Effect-Sensor-Fix/</a></p>
-    <noscript><p>JavaScript is off, so automatic redirection is not available. Use the link above.</p></noscript>
-  </main>
+  <noscript>
+    <div class="fallback">
+      <a href="/HP-Victus-Hall-Effect-Sensor-Fix/">HP Victus 16 Hall Effect Sensor Fix &rarr;</a>
+    </div>
+  </noscript>
 </body>
 </html>
